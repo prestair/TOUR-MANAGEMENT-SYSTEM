@@ -251,13 +251,13 @@ export default function UserManagementPage() {
                     <td className="py-3 px-4 text-gray-600">{u.department || '-'}</td>
                     <td className="py-3 px-4 text-gray-600 font-mono text-xs">{u.employee_code || '-'}</td>
                     <td className="py-3 px-4 text-center">
-                      {!isSelf ? (
-                        <button onClick={() => handleToggleActive(u)}
-                          title={isActive ? 'Deactivate user' : 'Activate user'}
-                          className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${isActive ? 'bg-green-500' : 'bg-gray-300'}`}>
-                          <span className={`inline-block h-4 w-4 transform rounded-full bg-white shadow transition-transform ${isActive ? 'translate-x-6' : 'translate-x-1'}`} />
-                        </button>
-                      ) : <span className="text-xs text-blue-500">Active</span>}
+                      <button
+                        onClick={() => !isSelf && handleToggleActive(u)}
+                        title={isSelf ? 'Cannot deactivate yourself' : isActive ? 'Deactivate user' : 'Activate user'}
+                        disabled={isSelf}
+                        className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${isActive ? 'bg-green-500' : 'bg-gray-300'} ${isSelf ? 'opacity-40 cursor-not-allowed' : 'cursor-pointer'}`}>
+                        <span className={`inline-block h-4 w-4 transform rounded-full bg-white shadow transition-transform ${isActive ? 'translate-x-6' : 'translate-x-1'}`} />
+                      </button>
                     </td>
                     <td className="py-3 px-4">
                       <div className="flex items-center justify-center gap-1">

@@ -149,6 +149,7 @@ export async function updateUser(
   if (updates.employee_code !== undefined) payload.employee_code = updates.employee_code
   if (updates.manager_id !== undefined) payload.manager_id = updates.manager_id || null
   if (updates.password !== undefined) payload.password = updates.password
+  if (updates.is_active !== undefined) payload.is_active = updates.is_active
 
   const { error } = await supabase.from('profiles').update(payload).eq('id', id)
   if (error) return { error: error.message }
