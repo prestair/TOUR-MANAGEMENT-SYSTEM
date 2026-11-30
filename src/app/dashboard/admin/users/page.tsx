@@ -174,7 +174,8 @@ export default function UserManagementPage() {
 
   // ── Toggle Active/Inactive ────────────────────────────────
   const handleToggleActive = async (u: LocalUser) => {
-    const newState = u.is_active === false
+    const currentlyActive = u.is_active !== false  // null/undefined/true = active
+    const newState = !currentlyActive              // toggle karo
     const { error } = await updateUser(u.id, { is_active: newState })
     if (error) { toast.error(`${M.userToggleFail.en} · ${M.userToggleFail.hi}`); return }
     const msg = newState ? M.userActivated : M.userDeactivated
